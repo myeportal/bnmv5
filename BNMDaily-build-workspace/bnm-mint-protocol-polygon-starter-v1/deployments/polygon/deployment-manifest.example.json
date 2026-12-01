@@ -1,0 +1,42 @@
+{
+  "network": "polygon-amoy",
+  "chainId": 80002,
+  "contracts": {
+    "BNMAssetV1": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "deploymentBlock": 0,
+      "deploymentTx": "0x",
+      "compiler": "0.8.24",
+      "openzeppelinVersion": "5.x",
+      "gitCommit": "REPLACE_ME",
+      "timestamp": "REPLACE_ME"
+    },
+    "BNMCollectionFactoryV1": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "deploymentBlock": 0,
+      "deploymentTx": "0x",
+      "compiler": "0.8.24",
+      "openzeppelinVersion": "5.x",
+      "gitCommit": "REPLACE_ME",
+      "timestamp": "REPLACE_ME"
+    },
+    "BNMTokenFactoryV1": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "deploymentBlock": 0,
+      "deploymentTx": "0x",
+      "compiler": "0.8.24",
+      "openzeppelinVersion": "5.x",
+      "gitCommit": "REPLACE_ME",
+      "timestamp": "REPLACE_ME"
+    },
+    "BNMRegistryV1": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "deploymentBlock": 0,
+      "deploymentTx": "0x",
+      "compiler": "0.8.24",
+      "openzeppelinVersion": "5.x",
+      "gitCommit": "REPLACE_ME",
+      "timestamp": "REPLACE_ME"
+    }
+  }
+}

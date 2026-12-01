@@ -1,0 +1,31 @@
+import { bnmSeed } from '../seed';
+import type { BnmRepositoryContract } from './types';
+
+export const localBnmRepository: BnmRepositoryContract = {
+  getSeed: () => bnmSeed,
+  getMetrics: () => bnmSeed.metrics,
+  getMediaAssets: () => bnmSeed.mediaAssets,
+  getAdvertisers: () => bnmSeed.advertisers,
+  getCampaigns: () => bnmSeed.campaigns,
+  getCommunities: () => bnmSeed.communities,
+  getMembers: () => bnmSeed.members,
+  getTokenRules: () => bnmSeed.tokenRules,
+  getWorkflows: () => bnmSeed.workflows,
+  getCourses: () => bnmSeed.courses,
+  getMintProtocolContracts: () => bnmSeed.mintProtocolContracts,
+  getMintProtocolWorkstreams: () => bnmSeed.mintProtocolWorkstreams,
+  getMintProtocolReadiness: () => bnmSeed.mintProtocolReadiness,
+  getIntegrations: () => bnmSeed.integrations,
+  getContentSources: () => bnmSeed.contentSources,
+  getNewsItems: () => bnmSeed.newsItems,
+  getAccessPolicies: () => bnmSeed.accessPolicies,
+  getContentItems: () => bnmSeed.contentItems,
+  getOffers: () => bnmSeed.offers,
+  getEntitlements: () => bnmSeed.entitlements,
+  getRewardEvents: () => bnmSeed.rewardEvents,
+  getPermissionRules: () => bnmSeed.permissionRules,
+  getFeatureFlags: () => bnmSeed.featureFlags,
+  getWalletConnectionOptions: () => bnmSeed.walletConnectionOptions,
+  getCryptoPaymentOptions: () => bnmSeed.cryptoPaymentOptions,
+  getCheckoutRails: () => bnmSeed.checkoutRails,
+};

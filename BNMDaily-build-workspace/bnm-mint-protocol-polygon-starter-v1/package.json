@@ -1,0 +1,19 @@
+{
+  "name": "bnm-mint-protocol-polygon-starter-v1",
+  "version": "1.0.0",
+  "description": "BNM Mint Protocol Polygon starter workspace",
+  "scripts": {
+    "test": "echo \"Use forge test once Foundry is installed\"",
+    "validate": "node scripts/validate-workspace.js",
+    "compile:solc": "node scripts/compile-with-solc.js",
+    "manifest:amoy": "node scripts/render-deployment-manifest.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@openzeppelin/contracts": "^5.0.2",
+    "solc": "^0.8.39"
+  }
+}

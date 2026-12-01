@@ -1,0 +1,156 @@
+{
+  "compilerVersion": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+  "generatedAt": "2026-12-01T01:38:54.846Z",
+  "contracts": [
+    {
+      "name": "AccessControl",
+      "sourceName": "@openzeppelin/contracts/access/AccessControl.sol",
+      "abiItems": 12,
+      "hasBytecode": false
+    },
+    {
+      "name": "IAccessControl",
+      "sourceName": "@openzeppelin/contracts/access/IAccessControl.sol",
+      "abiItems": 10,
+      "hasBytecode": false
+    },
+    {
+      "name": "IERC1155Errors",
+      "sourceName": "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+      "abiItems": 7,
+      "hasBytecode": false
+    },
+    {
+      "name": "IERC20Errors",
+      "sourceName": "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+      "abiItems": 6,
+      "hasBytecode": false
+    },
+    {
+      "name": "IERC721Errors",
+      "sourceName": "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+      "abiItems": 8,
+      "hasBytecode": false
+    },
+    {
+      "name": "ERC20",
+      "sourceName": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "abiItems": 17,
+      "hasBytecode": false
+    },
+    {
+      "name": "IERC20",
+      "sourceName": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "abiItems": 8,
+      "hasBytecode": false
+    },
+    {
+      "name": "IERC20Metadata",
+      "sourceName": "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "abiItems": 11,
+      "hasBytecode": false
+    },
+    {
+      "name": "ERC721",
+      "sourceName": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+      "abiItems": 24,
+      "hasBytecode": false
+    },
+    {
+      "name": "IERC721",
+      "sourceName": "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+      "abiItems": 13,
+      "hasBytecode": false
+    },
+    {
+      "name": "IERC721Receiver",
+      "sourceName": "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+      "abiItems": 1,
+      "hasBytecode": false
+    },
+    {
+      "name": "IERC721Metadata",
+      "sourceName": "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+      "abiItems": 16,
+      "hasBytecode": false
+    },
+    {
+      "name": "Context",
+      "sourceName": "@openzeppelin/contracts/utils/Context.sol",
+      "abiItems": 0,
+      "hasBytecode": false
+    },
+    {
+      "name": "Pausable",
+      "sourceName": "@openzeppelin/contracts/utils/Pausable.sol",
+      "abiItems": 5,
+      "hasBytecode": false
+    },
+    {
+      "name": "Strings",
+      "sourceName": "@openzeppelin/contracts/utils/Strings.sol",
+      "abiItems": 1,
+      "hasBytecode": true
+    },
+    {
+      "name": "ERC165",
+      "sourceName": "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+      "abiItems": 1,
+      "hasBytecode": false
+    },
+    {
+      "name": "IERC165",
+      "sourceName": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+      "abiItems": 1,
+      "hasBytecode": false
+    },
+    {
+      "name": "Math",
+      "sourceName": "@openzeppelin/contracts/utils/math/Math.sol",
+      "abiItems": 1,
+      "hasBytecode": true
+    },
+    {
+      "name": "SignedMath",
+      "sourceName": "@openzeppelin/contracts/utils/math/SignedMath.sol",
+      "abiItems": 0,
+      "hasBytecode": true
+    },
+    {
+      "name": "BNMAssetV1",
+      "sourceName": "src/BNMAssetV1.sol",
+      "abiItems": 57,
+      "hasBytecode": true
+    },
+    {
+      "name": "BNMCollectionFactoryV1",
+      "sourceName": "src/BNMCollectionFactoryV1.sol",
+      "abiItems": 16,
+      "hasBytecode": true
+    },
+    {
+      "name": "BNMCollectionV1",
+      "sourceName": "src/BNMCollectionV1.sol",
+      "abiItems": 47,
+      "hasBytecode": true
+    },
+    {
+      "name": "BNMRegistryV1",
+      "sourceName": "src/BNMRegistryV1.sol",
+      "abiItems": 31,
+      "hasBytecode": true
+    },
+    {
+      "name": "BNMTokenFactoryV1",
+      "sourceName": "src/BNMTokenFactoryV1.sol",
+      "abiItems": 16,
+      "hasBytecode": true
+    },
+    {
+      "name": "BNMTokenV1",
+      "sourceName": "src/BNMTokenV1.sol",
+      "abiItems": 21,
+      "hasBytecode": true
+    }
+  ]
+}
