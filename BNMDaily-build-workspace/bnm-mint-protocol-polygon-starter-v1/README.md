@@ -82,9 +82,9 @@ forge fmt
 - Architecture aligned closer to the CTO spec ✅
 - Contract/test/docs starter improved ✅
 - Workspace validation + solc artifact generation added ✅
-- Foundry execution not yet verified in this environment ⚠️
+- Foundry execution verified locally with passing unit tests ✅
 
-The current machine does **not** have `forge` installed, so `forge build`, `forge test`, and broadcast commands could not be executed yet from this session.
+Deployment is still blocked on real Amoy credentials/funding and live explorer-verification data; see `docs/DEPLOYMENT.md`.
 
 ## Recommended next execution pass
 

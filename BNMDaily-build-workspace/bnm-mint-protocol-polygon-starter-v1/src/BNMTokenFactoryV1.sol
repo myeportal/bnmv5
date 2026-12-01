@@ -2,11 +2,12 @@
 pragma solidity 0.8.24;
 
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {BNMTokenV1} from "./BNMTokenV1.sol";
 
 /// @title BNMTokenFactoryV1
 /// @notice Deploys standardized fixed-supply creator tokens.
-contract BNMTokenFactoryV1 is AccessControl {
+contract BNMTokenFactoryV1 is AccessControl, ReentrancyGuard {
     bytes32 public constant CREATOR_ROLE = keccak256("CREATOR_ROLE");
 
     event TokenCreated(
@@ -34,7 +35,7 @@ contract BNMTokenFactoryV1 is AccessControl {
         uint8 decimals_,
         string calldata metadataURI_,
         string calldata purpose_
-    ) external onlyRole(CREATOR_ROLE) returns (address token) {
+    ) external nonReentrant onlyRole(CREATOR_ROLE) returns (address token) {
         require(creator != address(0), "creator=zero");
         require(bytes(name_).length > 0, "name empty");
         require(bytes(symbol_).length > 0, "symbol empty");
@@ -52,6 +53,9 @@ contract BNMTokenFactoryV1 is AccessControl {
             )
         );
 
+        // Emitting after deployment is intentional so the log contains the real contract address.
+        // The factory deploys a known local implementation and is guarded against re-entry.
+        // forge-lint: disable-start(reentrancy-events)
         emit TokenCreated(
             token,
             creator,
@@ -62,5 +66,6 @@ contract BNMTokenFactoryV1 is AccessControl {
             metadataURI_,
             purpose_
         );
+        // forge-lint: disable-end(reentrancy-events)
     }
 }

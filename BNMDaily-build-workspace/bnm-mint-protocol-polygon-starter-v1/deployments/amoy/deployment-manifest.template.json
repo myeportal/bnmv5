@@ -4,6 +4,7 @@
   "rpcUrl": "https://rpc-amoy.polygon.technology",
   "blockExplorer": "https://amoy.polygonscan.com",
   "deployer": "REPLACE_ME",
+  "admin": "REPLACE_ME",
   "contracts": {
     "BNMAssetV1": {
       "address": "0x0000000000000000000000000000000000000000",

@@ -35,11 +35,16 @@ function countSolidityFiles(relativeDir) {
 }
 
 function findForge() {
-  const result = spawnSync('forge', ['--version'], { encoding: 'utf8' });
-  if (result.error || result.status !== 0) {
-    return null;
+  const candidates = ['forge', path.join(process.env.HOME || '', '.foundry', 'bin', 'forge')].filter(Boolean);
+
+  for (const candidate of candidates) {
+    const result = spawnSync(candidate, ['--version'], { encoding: 'utf8' });
+    if (!result.error && result.status === 0) {
+      return (result.stdout || '').trim();
+    }
   }
-  return (result.stdout || '').trim();
+
+  return null;
 }
 
 const missing = requiredPaths.filter((relativePath) => !exists(relativePath));

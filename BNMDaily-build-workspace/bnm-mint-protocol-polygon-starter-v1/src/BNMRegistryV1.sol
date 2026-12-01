@@ -3,11 +3,14 @@ pragma solidity 0.8.24;
 
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
+import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 
 /// @title BNMRegistryV1
 /// @notice Minimal registry connecting BNM records to blockchain assets.
 /// @dev Informational only. Does not establish legal ownership of off-chain assets.
 contract BNMRegistryV1 is AccessControl, Pausable {
+    using SafeCast for uint256;
+
     bytes32 public constant REGISTRAR_ROLE = keccak256("REGISTRAR_ROLE");
     bytes32 public constant PAUSER_ROLE = keccak256("PAUSER_ROLE");
 
@@ -61,7 +64,7 @@ contract BNMRegistryV1 is AccessControl, Pausable {
             collection: collection,
             contentHash: contentHash,
             assetType: assetType,
-            createdAt: uint64(block.timestamp),
+            createdAt: block.timestamp.toUint64(),
             active: true
         });
 

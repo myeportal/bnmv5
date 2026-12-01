@@ -48,8 +48,8 @@ contract BNMCollectionV1 is ERC721, AccessControl {
     function mint(address recipient) external onlyRole(MINTER_ROLE) returns (uint256 tokenId) {
         require(recipient != address(0), "recipient=zero");
         tokenId = _nextTokenId++;
-        _safeMint(recipient, tokenId);
         emit CollectionMinted(tokenId, recipient);
+        _safeMint(recipient, tokenId);
     }
 
     function nextTokenId() external view returns (uint256) {

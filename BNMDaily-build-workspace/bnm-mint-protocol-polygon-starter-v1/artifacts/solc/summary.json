@@ -1,6 +1,6 @@
 {
   "compilerVersion": "0.8.24+commit.e11b9ed9.Emscripten.clang",
-  "generatedAt": "2026-12-01T01:38:54.846Z",
+  "generatedAt": "2026-12-01T02:37:14.967Z",
   "contracts": [
     {
       "name": "AccessControl",
@@ -87,6 +87,12 @@
       "hasBytecode": false
     },
     {
+      "name": "ReentrancyGuard",
+      "sourceName": "@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+      "abiItems": 1,
+      "hasBytecode": false
+    },
+    {
       "name": "Strings",
       "sourceName": "@openzeppelin/contracts/utils/Strings.sol",
       "abiItems": 1,
@@ -111,6 +117,12 @@
       "hasBytecode": true
     },
     {
+      "name": "SafeCast",
+      "sourceName": "@openzeppelin/contracts/utils/math/SafeCast.sol",
+      "abiItems": 4,
+      "hasBytecode": true
+    },
+    {
       "name": "SignedMath",
       "sourceName": "@openzeppelin/contracts/utils/math/SignedMath.sol",
       "abiItems": 0,
@@ -119,13 +131,13 @@
     {
       "name": "BNMAssetV1",
       "sourceName": "src/BNMAssetV1.sol",
-      "abiItems": 57,
+      "abiItems": 58,
       "hasBytecode": true
     },
     {
       "name": "BNMCollectionFactoryV1",
       "sourceName": "src/BNMCollectionFactoryV1.sol",
-      "abiItems": 16,
+      "abiItems": 17,
       "hasBytecode": true
     },
     {
@@ -137,13 +149,13 @@
     {
       "name": "BNMRegistryV1",
       "sourceName": "src/BNMRegistryV1.sol",
-      "abiItems": 31,
+      "abiItems": 32,
       "hasBytecode": true
     },
     {
       "name": "BNMTokenFactoryV1",
       "sourceName": "src/BNMTokenFactoryV1.sol",
-      "abiItems": 16,
+      "abiItems": 17,
       "hasBytecode": true
     },
     {

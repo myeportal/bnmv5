@@ -4,11 +4,14 @@ pragma solidity 0.8.24;
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
+import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 
 /// @title BNMAssetV1
 /// @notice Minimal ERC-721 minting primitive for BNM Mint Studio.
 /// @dev Stores immutable identity primitives and metadata pointers, not large media.
 contract BNMAssetV1 is ERC721, AccessControl, Pausable {
+    using SafeCast for uint256;
+
     bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE");
     bytes32 public constant PAUSER_ROLE = keccak256("PAUSER_ROLE");
 
@@ -164,15 +167,13 @@ contract BNMAssetV1 is ERC721, AccessControl, Pausable {
         require(bytes(metadataURI).length > 0, "metadata empty");
 
         tokenId = _nextTokenId++;
-        _safeMint(recipient, tokenId);
         _assets[tokenId] = AssetRecord({
             creator: creator,
             contentHash: assetContentHash,
             assetType: assetType_,
-            createdAt: uint64(block.timestamp),
+            createdAt: block.timestamp.toUint64(),
             metadataURI: metadataURI
         });
-
         emit BNMAssetMinted(
             tokenId,
             creator,
@@ -181,5 +182,7 @@ contract BNMAssetV1 is ERC721, AccessControl, Pausable {
             assetType_,
             metadataURI
         );
+
+        _safeMint(recipient, tokenId);
     }
 }
