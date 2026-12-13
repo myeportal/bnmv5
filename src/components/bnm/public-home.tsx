@@ -77,10 +77,10 @@ export function PublicHome() {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.22),_transparent_28%),radial-gradient(circle_at_80%_20%,_rgba(59,130,246,0.18),_transparent_26%),linear-gradient(180deg,#020617_0%,#081120_42%,#020617_100%)] text-white">
+    <div className="min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.22),_transparent_28%),radial-gradient(circle_at_80%_20%,_rgba(59,130,246,0.18),_transparent_26%),linear-gradient(180deg,#020617_0%,#081120_42%,#020617_100%)] text-white">
       {mounted && showIntro ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 px-4 py-6 backdrop-blur-xl">
-          <div className="relative w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/95 shadow-[0_0_90px_rgba(14,165,233,0.2)]">
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/95 px-4 py-4 backdrop-blur-xl sm:items-center sm:py-6">
+          <div className="relative my-auto w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/95 shadow-[0_0_90px_rgba(14,165,233,0.2)]">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.15),_transparent_35%)]" />
             <div className="relative grid gap-6 p-4 sm:p-6 lg:grid-cols-[0.9fr_1.1fr] lg:p-8">
               <div className="flex flex-col justify-between gap-6 rounded-[1.5rem] border border-white/8 bg-white/[0.04] p-6 backdrop-blur-sm">
