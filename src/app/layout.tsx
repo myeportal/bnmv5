@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'BNMv5',
-  description: 'BlockNewsMedia relaunch preview with founder superadmin control center.',
+  title: 'BNM Daily | BlockNewsMedia',
+  description: 'BlockNewsMedia viewer experience with premium crypto news access, intro branding, and ecosystem pathways.',
   icons: {
     icon: '/brand/bnm-favicon.png',
     apple: '/brand/bnm-favicon.png',
