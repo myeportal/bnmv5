@@ -1,5 +1,11 @@
+'use client';
+
+import Image from 'next/image';
 import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 import { platformPillars, publicNav } from './data';
+
+const INTRO_VIDEO_STORAGE_KEY = 'bnm-home-intro-seen-v1';
 
 function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
   return (
@@ -12,12 +18,121 @@ function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: stri
 }
 
 export function PublicHome() {
+  const [showIntro, setShowIntro] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [videoEnded, setVideoEnded] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+
+    try {
+      if (window.localStorage.getItem(INTRO_VIDEO_STORAGE_KEY) === 'true') {
+        return;
+      }
+    } catch {
+      return;
+    }
+
+    setShowIntro(true);
+  }, []);
+
+  useEffect(() => {
+    if (!showIntro || !videoRef.current) {
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      return;
+    }
+
+    void videoRef.current.play().catch(() => {
+      // Controls remain available for manual playback.
+    });
+  }, [showIntro]);
+
+  const finishIntro = () => {
+    try {
+      window.localStorage.setItem(INTRO_VIDEO_STORAGE_KEY, 'true');
+    } catch {
+      // Ignore storage failures and allow the rest of the page to continue.
+    }
+
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+
+    setShowIntro(false);
+  };
+
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.18),_transparent_35%),linear-gradient(180deg,#020617_0%,#081120_45%,#020617_100%)] text-white">
-      <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
-        <div>
-          <p className="text-xs uppercase tracking-[0.35em] text-cyan-300">BNM</p>
-          <p className="text-sm text-slate-300">BlockNewsMedia v5</p>
+      {mounted && showIntro ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/92 px-4 py-6 backdrop-blur-md">
+          <div className="w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/95 shadow-2xl shadow-cyan-950/40">
+            <div className="flex flex-col gap-6 p-4 sm:p-6 lg:p-8">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div className="space-y-3">
+                  <p className="text-xs uppercase tracking-[0.35em] text-cyan-300">First look</p>
+                  <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Welcome to the new BNM experience.</h2>
+                  <p className="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+                    New visitors get a one-time intro video. If autoplay is blocked, press play — or skip straight into the site.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={finishIntro}
+                    className="rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    Skip intro
+                  </button>
+                  <button
+                    type="button"
+                    onClick={finishIntro}
+                    className="rounded-full bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
+                  >
+                    {videoEnded ? 'Enter BNM' : 'Enter now'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-black">
+                <video
+                  ref={videoRef}
+                  className="h-auto max-h-[72vh] w-full object-cover"
+                  src="/media/bnm-intro.mp4"
+                  poster="/brand/bnm-logo-shot.jpg"
+                  controls
+                  muted
+                  playsInline
+                  preload="metadata"
+                  onEnded={() => setVideoEnded(true)}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <header className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-6 py-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+        <div className="flex items-center gap-4">
+          <div className="relative h-16 w-28 overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-lg shadow-cyan-950/30">
+            <Image
+              src="/brand/bnm-logo-shot.jpg"
+              alt="BNM logo treatment"
+              fill
+              priority
+              className="object-cover"
+              sizes="112px"
+            />
+          </div>
+          <div>
+            <p className="text-xs uppercase tracking-[0.35em] text-cyan-300">BNM</p>
+            <p className="text-sm text-slate-300">BlockNewsMedia v5</p>
+          </div>
         </div>
         <nav className="hidden gap-6 text-sm text-slate-300 md:flex">
           {publicNav.map((item) => (
@@ -26,7 +141,7 @@ export function PublicHome() {
             </a>
           ))}
         </nav>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Link href="/news" className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/15">Live News</Link>
           <Link href="/mint-studio" className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/15">Mint Studio</Link>
           <Link href="/superuser" className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/15">Open BNM HQ</Link>
@@ -54,22 +169,34 @@ export function PublicHome() {
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-2xl shadow-cyan-950/30 backdrop-blur">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-cyan-300">BNM funnel</p>
-                <p className="mt-2 text-2xl font-semibold text-white">Traffic → trust → access</p>
-              </div>
-              <div className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-200">
-                pricing wired
-              </div>
-            </div>
-            <div className="mt-6 space-y-4">
-              {['Source-linked unverified news', '$1 day pass / $9 month / $85 year', 'Signup + share reward loop', 'Mint Studio + Polygon utility layer'].map((item) => (
-                <div key={item} className="rounded-2xl border border-white/8 bg-slate-950/50 px-4 py-4 text-sm text-slate-200">
-                  {item}
+          <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 shadow-2xl shadow-cyan-950/30 backdrop-blur">
+            <div className="relative aspect-[16/10] w-full">
+              <Image
+                src="/brand/bnm-logo-shot.jpg"
+                alt="BNM brand image from the intro video"
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 36vw, 100vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.3em] text-cyan-300">BNM funnel</p>
+                    <p className="mt-2 text-2xl font-semibold text-white">Traffic → trust → access</p>
+                  </div>
+                  <div className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-200">
+                    intro wired
+                  </div>
                 </div>
-              ))}
+                <div className="mt-6 space-y-4">
+                  {['Source-linked unverified news', '$1 day pass / $9 month / $85 year', 'Signup + share reward loop', 'Mint Studio + Polygon utility layer'].map((item) => (
+                    <div key={item} className="rounded-2xl border border-white/8 bg-slate-950/55 px-4 py-4 text-sm text-slate-200 backdrop-blur-sm">
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>

@@ -15,6 +15,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'BNMv5',
   description: 'BlockNewsMedia relaunch preview with founder superadmin control center.',
+  icons: {
+    icon: '/brand/bnm-favicon.png',
+    apple: '/brand/bnm-favicon.png',
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
